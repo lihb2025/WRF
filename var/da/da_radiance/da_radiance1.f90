@@ -62,6 +62,7 @@ module da_radiance1
       real,    pointer   ::   emiss(:)
       ! logical, pointer   ::   calcemis(:)
       integer, pointer   ::   cloud_flag(:)
+      real               ::   cloud_frac_3DCD, cloud_top_3DCD
       real,    pointer   ::   t(:), mr(:), zk(:)
       real,    pointer   ::   pm(:), tm(:), qm(:), qrn(:), qcw(:),qci(:),qsn(:),qgr(:)
       real               ::   ps,ts,t2m,mr2m,u10,v10, clwp

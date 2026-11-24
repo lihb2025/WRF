@@ -80,6 +80,11 @@ subroutine da_initialize_rad_iv (i, n, iv, p)
    if ( index(iv%instid(i)%rttovid_string, 'gmi') > 0 ) then
       iv%instid(i)%clw(n)       = p%clw
    end if
+   if ( index(iv%instid(i)%rttovid_string, 'giirs') > 0 ) then
+      iv%instid(i)%cloudflag(n) = p%cloudflag
+      iv%instid(i)%cloud_frac_3DCD(n) = p%cloud_frac_3DCD
+      iv%instid(i)%cloud_top_3DCD(n) = p%cloud_top_3DCD
+   end if
    iv%instid(i)%ps(n)           = 0.0
    iv%instid(i)%tb_xb(:,n)      = 0.0
    if ( crtm_cloud ) then
@@ -107,6 +112,10 @@ subroutine da_initialize_rad_iv (i, n, iv, p)
    iv%instid(i)%solazi(n)       = p%solazi
    iv%instid(i)%tropt(n)        = 0.0   
    iv%instid(i)%cloud_frac(n)   = missing_r
+   if (use_giirsobs) then
+      iv%instid(i)%cloud_frac_3DCD(n) = p%cloud_frac_3DCD
+      iv%instid(i)%cloud_top_3DCD(n) = p%cloud_top_3DCD
+    end if
  !  iv%instid(i)%solazi(n)       = 0.0
    if ( use_clddet_zz ) then
       if ( allocated ( p % superob ) ) then

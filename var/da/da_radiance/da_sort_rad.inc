@@ -24,6 +24,7 @@ subroutine da_sort_rad (iv)
    real, allocatable                 :: pstar(:)      
    real, allocatable                 :: scanpos(:), satzen(:), satazi(:), solzen(:)
    real, allocatable                 :: tb_inv(:,:)
+   real, allocatable                 :: cloud_frac_3DCD(:),cloud_top_3DCD(:)
 
    if (trace_use) call da_trace_entry("da_sort_rad")
 
@@ -67,6 +68,10 @@ subroutine da_sort_rad (iv)
       allocate (satazi      (iv%instid(i)%num_rad))
       allocate (solzen      (iv%instid(i)%num_rad))
       allocate (tb_inv      (iv%instid(i)%nchan,iv%instid(i)%num_rad))
+      if (use_giirsobs) then
+         allocate (cloud_frac_3DCD      (iv%instid(i)%num_rad))
+         allocate (cloud_top_3DCD       (iv%instid(i)%num_rad))
+       end if
 
       j = 0
       do t = 1,num_fgat_time
@@ -100,7 +105,13 @@ subroutine da_sort_rad (iv)
             satazi(j)       = iv%instid(i)%satazi(n)
             solzen(j)       = iv%instid(i)%solzen(n)
 
-            tb_inv(1:iv%instid(i)%nchan,j) = iv%instid(i)%tb_inv(1:iv%instid(i)%nchan,n) 
+            tb_inv(1:iv%instid(i)%nchan,j) = iv%instid(i)%tb_inv(1:iv%instid(i)%nchan,n)
+
+            if (use_giirsobs) then
+               cloud_frac_3DCD(j) = iv%instid(i)%cloud_frac_3DCD(n)
+               cloud_top_3DCD(j)  = iv%instid(i)%cloud_top_3DCD(n)
+            end if
+
          end do
          iv%instid(i)%info%plocal(t) = j
          !write (0,*) __FILE__,__LINE__,"i,t,iv%instid(i)%info%plocal(t)",i,t,iv%instid(i)%info%plocal(t)
@@ -140,6 +151,12 @@ subroutine da_sort_rad (iv)
          iv%instid(i)%solzen(n)       = solzen(n)
 
          iv%instid(i)%tb_inv(1:iv%instid(i)%nchan,n) = tb_inv(1:iv%instid(i)%nchan,n)
+
+         if (use_giirsobs) then
+            iv%instid(i)%cloud_frac_3DCD(n) = cloud_frac_3DCD(n)
+            iv%instid(i)%cloud_top_3DCD(n)  = cloud_top_3DCD(n)
+         end if
+
       end do
 
       deallocate (ifgat) 
@@ -167,6 +184,10 @@ subroutine da_sort_rad (iv)
       deallocate (satazi)
       deallocate (solzen)
       deallocate (tb_inv)
+      if (use_giirsobs) then
+         deallocate (cloud_frac_3DCD)
+         deallocate (cloud_top_3DCD)
+      end if
    end do
 
    if (trace_use) call da_trace_exit("da_sort_rad")

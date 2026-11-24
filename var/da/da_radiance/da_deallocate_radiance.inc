@@ -146,6 +146,10 @@
             deallocate (iv%instid(i)%tropt)
             deallocate (iv%instid(i)%gamma_jacobian)
             deallocate(iv%instid(i)%cloud_frac)
+            if (use_giirsobs) then
+               deallocate (iv%instid(i)%cloud_frac_3DCD)
+               deallocate (iv%instid(i)%cloud_top_3DCD)
+            end if
             if ( use_clddet_zz ) then
                do iy = 1, iv%instid(i)%superob_width
                do ix = 1, iv%instid(i)%superob_width

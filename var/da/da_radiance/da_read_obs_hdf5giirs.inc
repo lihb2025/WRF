@@ -54,6 +54,8 @@ subroutine da_read_obs_hdf5giirs (iv, infile_tb, infile_clw)
    real(r_kind) :: tbb_lw(nwn_lw,nobs_giirs)
    real(r_kind),parameter  :: tbmin  = 50._r_kind
    real(r_kind),parameter  :: tbmax  = 550._r_kind
+   real(4), allocatable     :: clfra(:)     ! cloud fraction
+   real(4), allocatable     :: cltop(:)     ! cloud top height
 
 !  Planck constants
 !
@@ -79,7 +81,8 @@ subroutine da_read_obs_hdf5giirs (iv, infile_tb, infile_clw)
    integer(i_kind)   :: ifgat, iout, iobs
    logical           :: outside, outside_all, iuse
 
-   integer           :: i,j,k,l,m,n, ifile, isubfile, landsea_mask
+   integer           :: i,j,k,l,m,n, ifile, isubfile
+   integer           :: landsea_mask(nobs_giirs)
    logical           :: found, head_found, head_allocated
 
 ! Other work variables
@@ -107,6 +110,7 @@ subroutine da_read_obs_hdf5giirs (iv, infile_tb, infile_clw)
    
 !  0.0  Initialize variables
 !-----------------------------------
+   head_allocated = .false.
    platform_id  = 52  ! Table-2 Col 1 corresponding to 'fy4'
    satellite_id = 2   ! Table-2 Col 3
    sensor_id    = 98  ! Table-3 Col 2 corresponding to 'giirs'
@@ -485,27 +489,11 @@ subroutine da_read_obs_hdf5giirs (iv, infile_tb, infile_clw)
                else
                   tbb_lw(i,j) = missing_r
                end if
-            end do
-            write(unit=stdout,fmt=*) 'TBB_LW(1,1)    = ', tbb_lw(1,1)
-            write(unit=stdout,fmt=*) 'j = ', j
-            write(unit=stdout,fmt=*) 'nwn_lw = ', nwn_lw
-            write(unit=stdout,fmt=*) 'c1 = ', c1
-            write(unit=stdout,fmt=*) 'c2 = ', c2
-
-            do i = 1, nwn_lw
-               write(unit=stdout,fmt=*) '--------------------------------'
-               write(unit=stdout,fmt=*) 'i = ', i
-               write(unit=stdout,fmt=*) 'es_real_lw(i,j) = ', es_real_lw(i,j)
-               write(unit=stdout,fmt=*) 'wn_lw(i) = ', wn_lw(i)
-               write(unit=stdout,fmt=*) 'radiance_lw = ', real(es_real_lw(i,j),r_kind)
-               write(unit=stdout,fmt=*) 'tbb_lw(i,j) = ', tbb_lw(i,j)
-            end do
-   
-            if (i <= nwn_lw) then
                if (tbb_lw(i,j) >= 100.0_r_kind .and. tbb_lw(i,j) <= 450.0_r_kind) then
-                     data_all(i) = tbb_lw(i,j)
+                  data_all(i) = tbb_lw(i,j)
                endif
-            end if
+            end do
+            write(unit=stdout,fmt=*) 'data_all(1)    = ', data_all(1)
   
 
 ! 4.0 assign information to sequential radiance structure
@@ -520,8 +508,10 @@ subroutine da_read_obs_hdf5giirs (iv, infile_tb, infile_clw)
             p%solzen = real(sun_zenith_lw(j), r_kind)
             p%solazi = real(sun_azimuth_lw(j), r_kind)
             p%sensor_index = inst
-            p%ifgat = 1
+            p%ifgat = ifgat
             p%tb_inv(1:nchan) = data_all(1:nchan)
+            p%cloud_frac_3DCD  = clfra(isobs)
+            p%cloud_top_3DCD   = cltop(isobs)
 
             allocate(p%next)
             p => p%next

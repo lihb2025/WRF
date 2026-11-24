@@ -583,6 +583,8 @@ module da_define_structures
       integer, pointer     :: cloudflag(:)
       integer, pointer     :: rain_flag(:)
       real, allocatable    :: cloud_frac(:)
+      real,    pointer     :: cloud_frac_3DCD(:) ! cloud fraction used for 3DCD
+      real,    pointer     :: cloud_top_3DCD(:)  ! cloud top pressure used for 3DCD
       real,    pointer     :: satzen(:) 
       real,    pointer     :: satazi(:) 
       real,    pointer     :: solzen(:) 
