@@ -81,6 +81,7 @@ subroutine da_read_obs_hdf5giirs (iv, infile_tb, infile_clw)
    integer(i_kind)   :: ifgat, iout, iobs
    logical           :: outside, outside_all, iuse
 
+   integer           :: isobs
    integer           :: i,j,k,l,m,n, ifile, isubfile
    integer           :: landsea_mask(nobs_giirs)
    logical           :: found, head_found, head_allocated
