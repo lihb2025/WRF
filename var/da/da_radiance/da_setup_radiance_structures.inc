@@ -232,17 +232,13 @@ subroutine da_setup_radiance_structures( grid, ob, iv )
          call da_error(__FILE__,__LINE__,message(1:1))
 #endif
       end if
-
+    
       if (use_giirsobs) then
-#if defined(HDF5)
-         write(unit=stdout,fmt='(a)') 'Reading GIIRS data in HDF5 format'
-         call da_read_obs_hdf5giirs (iv, 'L1GIIRS', 'L1GIIRS_CLW')
-#else
-         message(1)='To read GIIRS data, WRFDA must be compiled with HDF5'
-         call da_error(__FILE__,__LINE__,message(1:1))
-#endif
+        write(unit=stdout,fmt='(a)') 'Reading fy4b giirs data from nc'
+        filename = 'giirs'
+        call da_read_obs_netcdf4giirs (iv, filename)
       end if
-      
+
    end if
 
    if ( use_filtered_rad ) then

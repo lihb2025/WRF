@@ -130,7 +130,7 @@ contains
 #include "da_read_obs_netcdf4ahi_jaxa.inc"
 #include "da_read_obs_ncgoesimg.inc"
 #include "da_read_obs_hdf5gmi.inc"
-#include "da_read_obs_hdf5giirs.inc"
+#include "da_read_obs_netcdf4giirs.inc"
 #include "da_get_satzen.inc"
 #include "da_allocate_rad_iv.inc"
 #include "da_initialize_rad_iv.inc"
