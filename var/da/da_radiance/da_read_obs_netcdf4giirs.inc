@@ -64,6 +64,7 @@ subroutine da_read_obs_netcdf4giirs (iv, infile_tb)
    real(4), allocatable     :: lat_lw(:)
    real(4), allocatable     :: lon_lw(:)
    real(4), allocatable     :: tbb_lw(:, :)
+   real(4), allocatable     :: tbb_lw_tmp(:, :)
    real(4), allocatable     :: clfra(:)     ! cloud fraction
    real(4), allocatable     :: cltop(:)     ! cloud fraction
    real(4), allocatable     :: sat_zen(:)
@@ -206,12 +207,15 @@ subroutine da_read_obs_netcdf4giirs (iv, infile_tb)
 	  
    ! read array: tbb_lw
       iret = nf90_inq_varid(ncid, 'tbb_lw', tbb_id)	  
+      allocate(tbb_lw_tmp(nchan, Nobs))
       allocate(tbb_lw(Nobs, nchan))
-      iret = nf90_get_var(ncid,tbb_id,tbb_lw)
+      iret = nf90_get_var(ncid,tbb_id,tbb_lw_tmp)
       if(iret /= 0)then
          call da_warning(__FILE__,__LINE__, &
             (/"NETCDF4 read error for: tbb_lw"/))
-      endif	  	  
+      endif
+      tbb_lw = transpose(tbb_lw_tmp)
+      deallocate(tbb_lw_tmp)
       write(unit=stdout,fmt=*) 'tbb_lw(pixel=1,scan=1): ',tbb_lw(1,1)
 	
    ! read array: cfr
