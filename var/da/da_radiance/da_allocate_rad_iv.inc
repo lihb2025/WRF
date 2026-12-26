@@ -111,6 +111,10 @@ subroutine da_allocate_rad_iv (i, nchan, iv)
       allocate (iv%instid(i)%tropt(iv%instid(i)%num_rad))	  
       allocate (iv%instid(i)%gamma_jacobian(nchan,iv%instid(i)%num_rad))
       allocate (iv%instid(i)%cloud_frac(iv%instid(i)%num_rad))
+      if (use_giirsobs) then
+         allocate (iv%instid(i)%cloud_frac_3DCD(iv%instid(i)%num_rad))
+         allocate (iv%instid(i)%cloud_top_3DCD(iv%instid(i)%num_rad))
+      end if
       if ( use_clddet_zz ) then
          iv%instid(i)%superob_width = 2*ahi_superob_halfwidth+1
          allocate (iv%instid(i)%superob(iv%instid(i)%superob_width, &

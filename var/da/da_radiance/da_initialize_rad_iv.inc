@@ -81,7 +81,18 @@ subroutine da_initialize_rad_iv (i, n, iv, p)
       iv%instid(i)%clw(n)       = p%clw
    end if
    if ( index(iv%instid(i)%rttovid_string, 'giirs') > 0 ) then
-      iv%instid(i)%cloudflag(n) = p%cloudflag
+      write(*,*) 'GIIRS cloud_frac associated: ', &
+           associated(iv%instid(i)%cloud_frac_3DCD)
+
+      write(*,*) 'GIIRS cloud_top associated: ', &
+               associated(iv%instid(i)%cloud_top_3DCD)
+
+      write(*,*) 'n = ', n
+
+      if (.not. associated(iv%instid(i)%cloud_frac_3DCD)) then
+         write(*,*) 'ERROR: cloud_frac_3DCD not allocated'
+         stop
+      endif
       iv%instid(i)%cloud_frac_3DCD(n) = p%cloud_frac_3DCD
       iv%instid(i)%cloud_top_3DCD(n) = p%cloud_top_3DCD
    end if

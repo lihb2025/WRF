@@ -1,4 +1,4 @@
-subroutine da_read_obs_netcdf4giirsb (iv, infile_tb)
+subroutine da_read_obs_netcdf4giirs (iv, infile_tb)
    !--------------------------------------------------------
    !  Purpose: read in giirs data in bin format
    !           and form innovation structure
@@ -214,7 +214,7 @@ subroutine da_read_obs_netcdf4giirsb (iv, infile_tb)
       endif	  	  
       write(unit=stdout,fmt=*) 'tbb_lw(pixel=1,scan=1): ',tbb_lw(1,1)
 	
-   ! read array: clm
+   ! read array: cfr
       iret = nf90_inq_varid(ncid, 'cloud_mask', clm_id)	  
       allocate(clfra(Nobs))
       iret = nf90_get_var(ncid,clm_id,clfra)
@@ -529,4 +529,4 @@ subroutine da_read_obs_netcdf4giirsb (iv, infile_tb)
 
    if (trace_use) call da_trace_exit("da_read_obs_giirs")
    
-end subroutine da_read_obs_netcdf4giirsb
+end subroutine da_read_obs_netcdf4giirs
